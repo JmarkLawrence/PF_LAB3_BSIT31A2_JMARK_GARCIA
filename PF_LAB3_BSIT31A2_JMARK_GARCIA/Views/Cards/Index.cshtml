@@ -1,0 +1,155 @@
+@model IEnumerable<PF_LAB3_BSIT31A2_JMARK_GARCIA.Models.Card>
+
+@{
+    ViewData["Title"] = "Greed Island Cards Collection";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="greed-header">
+                <h1 class="display-4 text-center mb-4">
+                    <i class="fas fa-gem text-warning"></i> 
+                    Greed Island Cards Collection 
+                    <i class="fas fa-gem text-warning"></i>
+                </h1>
+                <p class="text-center text-muted mb-4">Collect and manage your Hunter x Hunter character cards</p>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="text-end mb-3">
+                <a asp-action="Create" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Add New Card
+                </a>
+            </div>
+
+            <!-- TODO: Complete the card grid display -->
+            <!-- Instructions:
+                1. Display cards in a responsive grid layout
+                2. Show card image, name, rarity, and character name
+                3. Add rarity-based color coding (SSR = gold, SR = silver, R = bronze)
+                4. Include action buttons for Details, Edit, Delete
+                5. Add search/filter functionality by rarity or name
+                6. Implement pagination if there are many cards
+            -->
+            
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                        <div class="card greed-card h-100">
+                            <div class="card-header @GetRarityClass(item.Rarity)">
+                                <span class="badge @GetRarityBadgeClass(item.Rarity)">@item.Rarity</span>
+                                <small class="text-muted float-end">#@item.CardNumber</small>
+                            </div>
+                            
+                            <div class="card-body text-center">
+                                <!-- TODO: Replace placeholder with actual character image -->
+                                <div class="character-image mb-3">
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl" alt="@item.CharacterName" class="img-fluid rounded" style="max-height: 200px; width: 100%; object-fit: cover;">
+                                    }
+                                    else
+                                    {
+                                        <div class="placeholder-image bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                            <i class="fas fa-user fa-3x text-muted"></i>
+                                        </div>
+                                    }
+                                </div>
+                                
+                                <h5 class="card-title">@item.Name</h5>
+                                <p class="card-text text-muted">@item.CharacterName</p>
+                                
+                                @if (item.AttackPower.HasValue || item.DefensePower.HasValue)
+                                {
+                                    <div class="stats mb-2">
+                                        @if (item.AttackPower.HasValue)
+                                        {
+                                            <span class="badge bg-danger me-1">ATK: @item.AttackPower</span>
+                                        }
+                                        @if (item.DefensePower.HasValue)
+                                        {
+                                            <span class="badge bg-primary">DEF: @item.DefensePower</span>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                            
+                            <div class="card-footer">
+                                <div class="btn-group w-100" role="group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">No cards found</h4>
+                    <p class="text-muted">Start building your collection by adding your first card!</p>
+                    <a asp-action="Create" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Add Your First Card
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetRarityClass(string rarity)
+    {
+        return rarity switch
+        {
+            "SSR" => "bg-warning text-dark",
+            "SR" => "bg-secondary text-white",
+            "R" => "bg-info text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+
+    string GetRarityBadgeClass(string rarity)
+    {
+        return rarity switch
+        {
+            "SSR" => "bg-warning text-dark",
+            "SR" => "bg-secondary text-white",
+            "R" => "bg-info text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+}
+
+@section Scripts {
+    <!-- TODO: Add JavaScript for enhanced interactivity -->
+    <!-- Instructions:
+        1. Add search/filter functionality
+        2. Implement card flip animations
+        3. Add sort functionality (by name, rarity, power)
+        4. Add confirmation dialogs for delete operations
+    -->
+    <script>
+        // Placeholder for future JavaScript enhancements
+        console.log("Greed Island Cards Collection loaded!");
+    </script>
+}

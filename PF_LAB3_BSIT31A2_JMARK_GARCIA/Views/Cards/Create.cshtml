@@ -1,0 +1,261 @@
+@model PF_LAB3_BSIT31A2_JMARK_GARCIA.Models.Card
+
+@{
+    ViewData["Title"] = "Add New Card";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="greed-header mb-4">
+                <h2 class="display-5">
+                    <i class="fas fa-plus-circle text-success"></i>
+                    Add New Card to Collection
+                </h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-action="Index">Cards Collection</a></li>
+                        <li class="breadcrumb-item active">Add New Card</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card greed-card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-magic"></i>
+                        Create New Greed Island Card
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- TODO: Complete the form implementation -->
+                    <!-- Instructions:
+                        1. Implement proper form validation
+                        2. Add client-side validation feedback
+                        3. Style form fields consistently
+                        4. Add helpful placeholder text
+                        5. Implement image preview functionality
+                        6. Add form submission confirmation
+                    -->
+                    
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label">
+                                    <i class="fas fa-tag text-primary"></i> Card Name *
+                                </label>
+                                <input asp-for="Name" class="form-control" placeholder="Enter card name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                                <div class="form-text">The display name for this card</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Rarity" class="form-label">
+                                    <i class="fas fa-star text-warning"></i> Rarity *
+                                </label>
+                                <select asp-for="Rarity" class="form-select">
+                                    <option value="">Select Rarity</option>
+                                    <option value="SSR">SSR (Super Super Rare)</option>
+                                    <option value="SR">SR (Super Rare)</option>
+                                    <option value="R">R (Rare)</option>
+                                    <option value="N">N (Normal)</option>
+                                </select>
+                                <span asp-validation-for="Rarity" class="text-danger"></span>
+                                <div class="form-text">Card rarity determines its power level</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CharacterName" class="form-label">
+                                    <i class="fas fa-user text-info"></i> Character Name
+                                </label>
+                                <input asp-for="CharacterName" class="form-control" placeholder="Enter character name" />
+                                <span asp-validation-for="CharacterName" class="text-danger"></span>
+                                <div class="form-text">The name of the Hunter x Hunter character</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CardNumber" class="form-label">
+                                    <i class="fas fa-hashtag text-secondary"></i> Card Number
+                                </label>
+                                <input asp-for="CardNumber" class="form-control" placeholder="Enter card number" />
+                                <span asp-validation-for="CardNumber" class="text-danger"></span>
+                                <div class="form-text">Unique identifier for this card</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">
+                                <i class="fas fa-info-circle text-info"></i> Description
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter card description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                            <div class="form-text">Brief description of the card or character</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageUrl" class="form-label">
+                                <i class="fas fa-image text-success"></i> Image URL
+                            </label>
+                            <input asp-for="ImageUrl" class="form-control" placeholder="Enter image URL" />
+                            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                            <div class="form-text">URL to the character image</div>
+                            
+                            <!-- TODO: Add image preview functionality -->
+                            <!-- Instructions:
+                                1. Add JavaScript to preview image when URL is entered
+                                2. Validate image URL format
+                                3. Show loading state while image loads
+                                4. Handle broken image URLs gracefully
+                            -->
+                            <div id="imagePreview" class="mt-2" style="display: none;">
+                                <img id="previewImg" src="" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="AttackPower" class="form-label">
+                                    <i class="fas fa-sword text-danger"></i> Attack Power
+                                </label>
+                                <input asp-for="AttackPower" class="form-control" placeholder="Enter attack power" />
+                                <span asp-validation-for="AttackPower" class="text-danger"></span>
+                                <div class="form-text">Character's attack strength (1-100)</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DefensePower" class="form-label">
+                                    <i class="fas fa-shield text-primary"></i> Defense Power
+                                </label>
+                                <input asp-for="DefensePower" class="form-control" placeholder="Enter defense power" />
+                                <span asp-validation-for="DefensePower" class="text-danger"></span>
+                                <div class="form-text">Character's defense strength (1-100)</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SpecialAbility" class="form-label">
+                                <i class="fas fa-magic text-success"></i> Special Ability
+                            </label>
+                            <textarea asp-for="SpecialAbility" class="form-control" rows="2" placeholder="Enter special ability description"></textarea>
+                            <span asp-validation-for="SpecialAbility" class="text-danger"></span>
+                            <div class="form-text">Character's unique ability or technique</div>
+                        </div>
+
+                        <!-- TODO: Add form action buttons -->
+                        <!-- Instructions:
+                            1. Style buttons consistently with theme
+                            2. Add loading states during submission
+                            3. Implement proper navigation
+                            4. Add confirmation before leaving unsaved changes
+                        -->
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Create Card
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TODO: Add helpful information panel -->
+            <!-- Instructions:
+                1. Create a sidebar with card creation tips
+                2. Show examples of good card data
+                3. Add links to character references
+                4. Include rarity guidelines
+            -->
+            <div class="card greed-card mt-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb"></i>
+                        Card Creation Tips
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i>
+                            <strong>Rarity Guidelines:</strong> SSR for main characters, SR for supporting characters, R for minor characters
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i>
+                            <strong>Power Levels:</strong> Keep attack/defense values between 1-100 for balance
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i>
+                            <strong>Images:</strong> Use high-quality character images for best display
+                        </li>
+                        <li>
+                            <i class="fas fa-check text-success"></i>
+                            <strong>Descriptions:</strong> Keep descriptions concise but informative
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <!-- TODO: Add JavaScript for enhanced form functionality -->
+    <!-- Instructions:
+        1. Implement image preview when URL is entered
+        2. Add form validation feedback
+        3. Implement auto-save functionality
+        4. Add character suggestions based on input
+    -->
+    <script>
+        // Image preview functionality
+        document.getElementById('ImageUrl').addEventListener('input', function() {
+            const url = this.value;
+            const preview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            
+            if (url && url.startsWith('http')) {
+                previewImg.src = url;
+                preview.style.display = 'block';
+                
+                previewImg.onerror = function() {
+                    preview.style.display = 'none';
+                    console.log('Failed to load image');
+                };
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
+        // Form validation feedback
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(e) {
+            const requiredFields = form.querySelectorAll('input[required], select[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+            }
+        });
+    </script>
+}

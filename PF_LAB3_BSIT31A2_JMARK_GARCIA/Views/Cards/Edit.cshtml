@@ -1,0 +1,347 @@
+@model PF_LAB3_BSIT31A2_JMARK_GARCIA.Models.Card
+
+@{
+    ViewData["Title"] = "Edit Card - " + Model.Name;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="greed-header mb-4">
+                <h2 class="display-5">
+                    <i class="fas fa-edit text-warning"></i>
+                    Edit Card: @Model.Name
+                </h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-action="Index">Cards Collection</a></li>
+                        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a></li>
+                        <li class="breadcrumb-item active">Edit</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card greed-card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="fas fa-magic"></i>
+                        Edit Greed Island Card
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- TODO: Complete the edit form implementation -->
+                    <!-- Instructions:
+                        1. Pre-populate form fields with existing data
+                        2. Implement proper form validation
+                        3. Add client-side validation feedback
+                        4. Show current values clearly
+                        5. Implement image preview with current image
+                        6. Add change tracking functionality
+                    -->
+                    
+                    <form asp-action="Edit" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <!-- Hidden fields for tracking -->
+                        <input asp-for="Id" type="hidden" />
+                        <input asp-for="DateCreated" type="hidden" />
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label">
+                                    <i class="fas fa-tag text-primary"></i> Card Name *
+                                </label>
+                                <input asp-for="Name" class="form-control" placeholder="Enter card name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                                <div class="form-text">The display name for this card</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Rarity" class="form-label">
+                                    <i class="fas fa-star text-warning"></i> Rarity *
+                                </label>
+                                <select asp-for="Rarity" class="form-select">
+                                    <option value="">Select Rarity</option>
+                                    <option value="SSR">SSR (Super Super Rare)</option>
+                                    <option value="SR">SR (Super Rare)</option>
+                                    <option value="R">R (Rare)</option>
+                                    <option value="N">N (Normal)</option>
+                                </select>
+                                <span asp-validation-for="Rarity" class="text-danger"></span>
+                                <div class="form-text">Card rarity determines its power level</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CharacterName" class="form-label">
+                                    <i class="fas fa-user text-info"></i> Character Name
+                                </label>
+                                <input asp-for="CharacterName" class="form-control" placeholder="Enter character name" />
+                                <span asp-validation-for="CharacterName" class="text-danger"></span>
+                                <div class="form-text">The name of the Hunter x Hunter character</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CardNumber" class="form-label">
+                                    <i class="fas fa-hashtag text-secondary"></i> Card Number
+                                </label>
+                                <input asp-for="CardNumber" class="form-control" placeholder="Enter card number" />
+                                <span asp-validation-for="CardNumber" class="text-danger"></span>
+                                <div class="form-text">Unique identifier for this card</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">
+                                <i class="fas fa-info-circle text-info"></i> Description
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter card description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                            <div class="form-text">Brief description of the card or character</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageUrl" class="form-label">
+                                <i class="fas fa-image text-success"></i> Image URL
+                            </label>
+                            <input asp-for="ImageUrl" class="form-control" placeholder="Enter image URL" />
+                            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                            <div class="form-text">URL to the character image</div>
+                            
+                            <!-- TODO: Add image preview functionality -->
+                            <!-- Instructions:
+                                1. Show current image as default
+                                2. Update preview when URL changes
+                                3. Handle image loading errors
+                                4. Add image comparison (old vs new)
+                            -->
+                            <div id="imagePreview" class="mt-2">
+                                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                {
+                                    <img id="previewImg" src="@Model.ImageUrl" alt="Current Image" class="img-fluid rounded" style="max-height: 200px;">
+                                    <div class="mt-2">
+                                        <small class="text-muted">Current image preview</small>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-muted text-center py-3 border rounded">
+                                        <i class="fas fa-image fa-2x mb-2"></i>
+                                        <div>No image currently set</div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="AttackPower" class="form-label">
+                                    <i class="fas fa-sword text-danger"></i> Attack Power
+                                </label>
+                                <input asp-for="AttackPower" class="form-control" placeholder="Enter attack power" />
+                                <span asp-validation-for="AttackPower" class="text-danger"></span>
+                                <div class="form-text">Character's attack strength (1-100)</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DefensePower" class="form-label">
+                                    <i class="fas fa-shield text-primary"></i> Defense Power
+                                </label>
+                                <input asp-for="DefensePower" class="form-control" placeholder="Enter defense power" />
+                                <span asp-validation-for="DefensePower" class="text-danger"></span>
+                                <div class="form-text">Character's defense strength (1-100)</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SpecialAbility" class="form-label">
+                                <i class="fas fa-magic text-success"></i> Special Ability
+                            </label>
+                            <textarea asp-for="SpecialAbility" class="form-control" rows="2" placeholder="Enter special ability description"></textarea>
+                            <span asp-validation-for="SpecialAbility" class="text-danger"></span>
+                            <div class="form-text">Character's unique ability or technique</div>
+                        </div>
+
+                        <!-- TODO: Add form action buttons -->
+                        <!-- Instructions:
+                            1. Style buttons consistently with theme
+                            2. Add loading states during submission
+                            3. Implement proper navigation
+                            4. Add confirmation before leaving unsaved changes
+                            5. Show save/cancel options clearly
+                        -->
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary me-2">
+                                    <i class="fas fa-times"></i> Cancel
+                                </a>
+                                <a asp-action="Index" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left"></i> Back to Collection
+                                </a>
+                            </div>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save"></i> Update Card
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TODO: Add change history panel -->
+            <!-- Instructions:
+                1. Show card creation date and last modified date
+                2. Display what fields have been changed
+                3. Add version history if applicable
+                4. Show edit tips and guidelines
+            -->
+            <div class="card greed-card mt-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history"></i>
+                        Card Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1">
+                                <strong>Created:</strong> @Model.DateCreated.ToString("MMMM dd, yyyy 'at' h:mm tt")
+                            </p>
+                            @if (Model.DateModified.HasValue)
+                            {
+                                <p class="mb-0">
+                                    <strong>Last Modified:</strong> @Model.DateModified.Value.ToString("MMMM dd, yyyy 'at' h:mm tt")
+                                </p>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1">
+                                <strong>Card ID:</strong> #@Model.Id
+                            </p>
+                            <p class="mb-0">
+                                <strong>Current Rarity:</strong> 
+                                <span class="badge @GetRarityBadgeClass(Model.Rarity)">@Model.Rarity</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetRarityBadgeClass(string rarity)
+    {
+        return rarity switch
+        {
+            "SSR" => "bg-warning text-dark",
+            "SR" => "bg-secondary text-white",
+            "R" => "bg-info text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <!-- TODO: Add JavaScript for enhanced edit functionality -->
+    <!-- Instructions:
+        1. Implement image preview updates
+        2. Add change detection and warnings
+        3. Add form validation feedback
+        4. Implement auto-save functionality
+        5. Add field comparison highlighting
+    -->
+    <script>
+        // Store original values for comparison
+        const originalValues = {
+            name: '@Html.Raw(Model.Name)',
+            rarity: '@Model.Rarity',
+            characterName: '@Html.Raw(Model.CharacterName ?? "")',
+            cardNumber: '@Model.CardNumber',
+            description: '@Html.Raw(Model.Description ?? "")',
+            imageUrl: '@Html.Raw(Model.ImageUrl ?? "")',
+            attackPower: '@Model.AttackPower',
+            defensePower: '@Model.DefensePower',
+            specialAbility: '@Html.Raw(Model.SpecialAbility ?? "")'
+        };
+
+        // Image preview functionality
+        document.getElementById('ImageUrl').addEventListener('input', function() {
+            const url = this.value;
+            const preview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            
+            if (url && url.startsWith('http')) {
+                if (previewImg) {
+                    previewImg.src = url;
+                } else {
+                    preview.innerHTML = '<img id="previewImg" src="' + url + '" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">';
+                }
+            } else if (!url) {
+                preview.innerHTML = '<div class="text-muted text-center py-3 border rounded"><i class="fas fa-image fa-2x mb-2"></i><div>No image currently set</div></div>';
+            }
+        });
+
+        // Change detection
+        function detectChanges() {
+            const currentValues = {
+                name: document.getElementById('Name').value,
+                rarity: document.getElementById('Rarity').value,
+                characterName: document.getElementById('CharacterName').value,
+                cardNumber: document.getElementById('CardNumber').value,
+                description: document.getElementById('Description').value,
+                imageUrl: document.getElementById('ImageUrl').value,
+                attackPower: document.getElementById('AttackPower').value,
+                defensePower: document.getElementById('DefensePower').value,
+                specialAbility: document.getElementById('SpecialAbility').value
+            };
+
+            let hasChanges = false;
+            for (const [key, value] of Object.entries(currentValues)) {
+                if (originalValues[key] !== value) {
+                    hasChanges = true;
+                    break;
+                }
+            }
+
+            return hasChanges;
+        }
+
+        // Warn before leaving with unsaved changes
+        window.addEventListener('beforeunload', function(e) {
+            if (detectChanges()) {
+                e.preventDefault();
+                e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+            }
+        });
+
+        // Form submission validation
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(e) {
+            const requiredFields = form.querySelectorAll('input[required], select[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+            }
+        });
+    </script>
+}

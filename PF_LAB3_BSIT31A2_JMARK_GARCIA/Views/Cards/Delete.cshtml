@@ -1,0 +1,392 @@
+@model PF_LAB3_BSIT31A2_JMARK_GARCIA.Models.Card
+
+@{
+    ViewData["Title"] = "Delete Card - " + Model.Name;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="greed-header mb-4">
+                <h2 class="display-5 text-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Delete Card: @Model.Name
+                </h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-action="Index">Cards Collection</a></li>
+                        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a></li>
+                        <li class="breadcrumb-item active">Delete</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- TODO: Add warning alert -->
+            <!-- Instructions:
+                1. Create a prominent warning alert
+                2. Explain the consequences of deletion
+                3. Make it visually distinct and attention-grabbing
+                4. Include recovery information if applicable
+            -->
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <h4 class="alert-heading">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Warning: Permanent Deletion
+                </h4>
+                <p class="mb-0">
+                    You are about to permanently delete this card from your collection. 
+                    This action cannot be undone. All data associated with this card will be lost.
+                </p>
+            </div>
+
+            <div class="card greed-card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-trash"></i>
+                        Confirm Card Deletion
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- TODO: Display card information for confirmation -->
+                    <!-- Instructions:
+                        1. Show all card details clearly
+                        2. Display current image if available
+                        3. Highlight important information
+                        4. Make it easy to review before deletion
+                    -->
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-header @GetRarityClass(Model.Rarity)">
+                                    <span class="badge @GetRarityBadgeClass(Model.Rarity) fs-6">@Model.Rarity</span>
+                                    <span class="float-end text-muted">#@Model.CardNumber</span>
+                                </div>
+                                
+                                <div class="card-body text-center">
+                                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                    {
+                                        <img src="@Model.ImageUrl" alt="@Model.CharacterName" class="img-fluid rounded" style="max-height: 200px; width: 100%; object-fit: cover;">
+                                    }
+                                    else
+                                    {
+                                        <div class="placeholder-image bg-light d-flex align-items-center justify-content-center rounded" style="height: 200px;">
+                                            <i class="fas fa-user fa-3x text-muted"></i>
+                                        </div>
+                                    }
+                                    
+                                    <h5 class="card-title mt-2">@Model.Name</h5>
+                                    <p class="card-text text-muted">@Model.CharacterName</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <h5>Card Information</h5>
+                            <dl class="row">
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-tag text-primary"></i> Card Name:
+                                </dt>
+                                <dd class="col-sm-8">@Model.Name</dd>
+
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-user text-info"></i> Character Name:
+                                </dt>
+                                <dd class="col-sm-8">@Model.CharacterName</dd>
+
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-star text-warning"></i> Rarity:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge @GetRarityBadgeClass(Model.Rarity) fs-6">@Model.Rarity</span>
+                                </dd>
+
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-hashtag text-secondary"></i> Card Number:
+                                </dt>
+                                <dd class="col-sm-8">@Model.CardNumber</dd>
+
+                                @if (Model.AttackPower.HasValue || Model.DefensePower.HasValue)
+                                {
+                                    <dt class="col-sm-4">
+                                        <i class="fas fa-sword text-danger"></i> Attack Power:
+                                    </dt>
+                                    <dd class="col-sm-8">
+                                        @if (Model.AttackPower.HasValue)
+                                        {
+                                            <span class="badge bg-danger">@Model.AttackPower</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Not specified</span>
+                                        }
+                                    </dd>
+
+                                    <dt class="col-sm-4">
+                                        <i class="fas fa-shield text-primary"></i> Defense Power:
+                                    </dt>
+                                    <dd class="col-sm-8">
+                                        @if (Model.DefensePower.HasValue)
+                                        {
+                                            <span class="badge bg-primary">@Model.DefensePower</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Not specified</span>
+                                        }
+                                    </dd>
+                                }
+
+                                @if (!string.IsNullOrEmpty(Model.SpecialAbility))
+                                {
+                                    <dt class="col-sm-4">
+                                        <i class="fas fa-magic text-success"></i> Special Ability:
+                                    </dt>
+                                    <dd class="col-sm-8">
+                                        <div class="alert alert-info mb-0 py-2">
+                                            <i class="fas fa-bolt"></i> @Model.SpecialAbility
+                                        </div>
+                                    </dd>
+                                }
+
+                                @if (!string.IsNullOrEmpty(Model.Description))
+                                {
+                                    <dt class="col-sm-4">
+                                        <i class="fas fa-info-circle text-info"></i> Description:
+                                    </dt>
+                                    <dd class="col-sm-8">@Model.Description</dd>
+                                }
+
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-calendar text-secondary"></i> Created:
+                                </dt>
+                                <dd class="col-sm-8">@Model.DateCreated.ToString("MMMM dd, yyyy")</dd>
+
+                                @if (Model.DateModified.HasValue)
+                                {
+                                    <dt class="col-sm-4">
+                                        <i class="fas fa-edit text-warning"></i> Last Modified:
+                                    </dt>
+                                    <dd class="col-sm-8">@Model.DateModified.Value.ToString("MMMM dd, yyyy")</dd>
+                                }
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- TODO: Add deletion confirmation form -->
+                    <!-- Instructions:
+                        1. Create a clear confirmation form
+                        2. Add double confirmation (checkbox + button)
+                        3. Style buttons appropriately (danger for delete)
+                        4. Include cancellation options
+                        5. Add confirmation text input if needed
+                    -->
+                    
+                    <div class="alert alert-warning">
+                        <h6 class="alert-heading">
+                            <i class="fas fa-info-circle"></i>
+                            Final Confirmation Required
+                        </h6>
+                        <p class="mb-2">Please confirm that you want to delete this card:</p>
+                        
+                        <form asp-action="Delete" method="post" id="deleteForm">
+                            <input asp-for="Id" type="hidden" />
+                            
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="confirmDelete" required>
+                                <label class="form-check-label" for="confirmDelete">
+                                    I understand that this action cannot be undone and I want to permanently delete this card.
+                                </label>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="confirmationText" class="form-label">
+                                    Type "DELETE" to confirm:
+                                </label>
+                                <input type="text" class="form-control" id="confirmationText" placeholder="Type DELETE here" required>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary me-2">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </a>
+                                    <a asp-action="Index" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left"></i> Back to Collection
+                                    </a>
+                                </div>
+                                <button type="submit" class="btn btn-danger" id="deleteButton" disabled>
+                                    <i class="fas fa-trash"></i> Delete Card Permanently
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TODO: Add additional information panel -->
+            <!-- Instructions:
+                1. Show deletion consequences
+                2. Provide alternatives to deletion
+                3. Add recovery information
+                4. Include contact information for support
+            -->
+            <div class="card greed-card mt-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-question-circle"></i>
+                        Before You Delete
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-danger">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                What happens when you delete:
+                            </h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <i class="fas fa-times text-danger"></i>
+                                    Card will be permanently removed
+                                </li>
+                                <li class="mb-1">
+                                    <i class="fas fa-times text-danger"></i>
+                                    All associated data will be lost
+                                </li>
+                                <li class="mb-1">
+                                    <i class="fas fa-times text-danger"></i>
+                                    Cannot be recovered or restored
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-success">
+                                <i class="fas fa-lightbulb"></i>
+                                Alternatives to deletion:
+                            </h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-1">
+                                    <i class="fas fa-edit text-warning"></i>
+                                    <a asp-action="Edit" asp-route-id="@Model.Id" class="text-decoration-none">
+                                        Edit the card instead
+                                    </a>
+                                </li>
+                                <li class="mb-1">
+                                    <i class="fas fa-archive text-info"></i>
+                                    Archive or hide the card
+                                </li>
+                                <li class="mb-1">
+                                    <i class="fas fa-copy text-primary"></i>
+                                    Create a backup copy first
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetRarityClass(string rarity)
+    {
+        return rarity switch
+        {
+            "SSR" => "bg-warning text-dark",
+            "SR" => "bg-secondary text-white",
+            "R" => "bg-info text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+
+    string GetRarityBadgeClass(string rarity)
+    {
+        return rarity switch
+        {
+            "SSR" => "bg-warning text-dark",
+            "SR" => "bg-secondary text-white",
+            "R" => "bg-info text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+}
+
+@section Scripts {
+    <!-- TODO: Add JavaScript for enhanced deletion confirmation -->
+    <!-- Instructions:
+        1. Implement confirmation text validation
+        2. Enable/disable delete button based on conditions
+        3. Add additional confirmation steps
+        4. Implement countdown timer for deletion
+        5. Add confirmation dialog
+    -->
+    <script>
+        const confirmCheckbox = document.getElementById('confirmDelete');
+        const confirmationText = document.getElementById('confirmationText');
+        const deleteButton = document.getElementById('deleteButton');
+        const deleteForm = document.getElementById('deleteForm');
+
+        function validateDeletion() {
+            const isChecked = confirmCheckbox.checked;
+            const textMatches = confirmationText.value.trim().toUpperCase() === 'DELETE';
+            
+            deleteButton.disabled = !(isChecked && textMatches);
+            
+            if (isChecked && textMatches) {
+                deleteButton.classList.remove('btn-danger');
+                deleteButton.classList.add('btn-danger');
+            } else {
+                deleteButton.classList.add('btn-danger');
+            }
+        }
+
+        confirmCheckbox.addEventListener('change', validateDeletion);
+        confirmationText.addEventListener('input', validateDeletion);
+
+        // Additional confirmation on form submission
+        deleteForm.addEventListener('submit', function(e) {
+            if (!confirmCheckbox.checked || confirmationText.value.trim().toUpperCase() !== 'DELETE') {
+                e.preventDefault();
+                alert('Please complete all confirmation steps.');
+                return;
+            }
+
+            // Final confirmation dialog
+            const finalConfirm = confirm('This is your final chance to cancel. Are you absolutely sure you want to delete this card?');
+            if (!finalConfirm) {
+                e.preventDefault();
+            }
+        });
+
+        // Add countdown timer (optional enhancement)
+        let countdown = 10;
+        const originalButtonText = deleteButton.innerHTML;
+        
+        function startCountdown() {
+            if (confirmCheckbox.checked && confirmationText.value.trim().toUpperCase() === 'DELETE') {
+                deleteButton.innerHTML = `<i class="fas fa-trash"></i> Delete in ${countdown}s`;
+                countdown--;
+                
+                if (countdown < 0) {
+                    deleteButton.innerHTML = originalButtonText;
+                    deleteButton.disabled = false;
+                } else {
+                    setTimeout(startCountdown, 1000);
+                }
+            }
+        }
+
+        // Optional: Start countdown when both conditions are met
+        // confirmCheckbox.addEventListener('change', function() {
+        //     if (this.checked && confirmationText.value.trim().toUpperCase() === 'DELETE') {
+        //         startCountdown();
+        //     }
+        // });
+    </script>
+}

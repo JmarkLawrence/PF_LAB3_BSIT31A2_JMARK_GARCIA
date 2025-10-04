@@ -1,0 +1,255 @@
+@model PF_LAB3_BSIT31A2_JMARK_GARCIA.Models.Card
+
+@{
+    ViewData["Title"] = "Card Details - " + Model.Name;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="greed-header mb-4">
+                <h2 class="display-5">
+                    <i class="fas fa-scroll text-warning"></i>
+                    Card Details
+                </h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-action="Index">Cards Collection</a></li>
+                        <li class="breadcrumb-item active">@Model.Name</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card greed-card">
+                <div class="card-header @GetRarityClass(Model.Rarity)">
+                    <span class="badge @GetRarityBadgeClass(Model.Rarity) fs-6">@Model.Rarity</span>
+                    <span class="float-end text-muted">Card #@Model.CardNumber</span>
+                </div>
+                
+                <div class="card-body text-center">
+                    <!-- TODO: Enhance image display with better styling -->
+                    <!-- Instructions:
+                        1. Add image zoom functionality on click
+                        2. Implement image lazy loading
+                        3. Add fallback image for missing character images
+                        4. Style the image with proper borders and shadows
+                    -->
+                    <div class="character-image mb-3">
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <img src="@Model.ImageUrl" alt="@Model.CharacterName" class="img-fluid rounded shadow" 
+                                 style="max-height: 300px; width: 100%; object-fit: cover; cursor: pointer;" 
+                                 data-bs-toggle="modal" data-bs-target="#imageModal">
+                        }
+                        else
+                        {
+                            <div class="placeholder-image bg-light d-flex align-items-center justify-content-center rounded shadow" 
+                                 style="height: 300px;">
+                                <i class="fas fa-user fa-4x text-muted"></i>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8 col-md-6">
+            <div class="card greed-card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">@Model.Name</h4>
+                </div>
+                <div class="card-body">
+                    <!-- TODO: Complete the card information display -->
+                    <!-- Instructions:
+                        1. Display all card properties in a well-organized layout
+                        2. Add icons for different sections (stats, abilities, etc.)
+                        3. Format dates properly
+                        4. Add visual indicators for attack/defense values
+                        5. Style special abilities with highlighting
+                    -->
+                    
+                    <dl class="row">
+                        <dt class="col-sm-3">
+                            <i class="fas fa-user text-info"></i>
+                            Character Name:
+                        </dt>
+                        <dd class="col-sm-9">@Model.CharacterName</dd>
+
+                        <dt class="col-sm-3">
+                            <i class="fas fa-star text-warning"></i>
+                            Rarity:
+                        </dt>
+                        <dd class="col-sm-9">
+                            <span class="badge @GetRarityBadgeClass(Model.Rarity) fs-6">@Model.Rarity</span>
+                        </dd>
+
+                        <dt class="col-sm-3">
+                            <i class="fas fa-hashtag text-secondary"></i>
+                            Card Number:
+                        </dt>
+                        <dd class="col-sm-9">@Model.CardNumber</dd>
+
+                        @if (Model.AttackPower.HasValue || Model.DefensePower.HasValue)
+                        {
+                            <dt class="col-sm-3">
+                                <i class="fas fa-sword text-danger"></i>
+                                Attack Power:
+                            </dt>
+                            <dd class="col-sm-9">
+                                @if (Model.AttackPower.HasValue)
+                                {
+                                    <span class="badge bg-danger fs-6">@Model.AttackPower</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not specified</span>
+                                }
+                            </dd>
+
+                            <dt class="col-sm-3">
+                                <i class="fas fa-shield text-primary"></i>
+                                Defense Power:
+                            </dt>
+                            <dd class="col-sm-9">
+                                @if (Model.DefensePower.HasValue)
+                                {
+                                    <span class="badge bg-primary fs-6">@Model.DefensePower</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not specified</span>
+                                }
+                            </dd>
+                        }
+
+                        <dt class="col-sm-3">
+                            <i class="fas fa-magic text-success"></i>
+                            Special Ability:
+                        </dt>
+                        <dd class="col-sm-9">
+                            @if (!string.IsNullOrEmpty(Model.SpecialAbility))
+                            {
+                                <div class="alert alert-info mb-0">
+                                    <i class="fas fa-bolt"></i> @Model.SpecialAbility
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No special ability</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3">
+                            <i class="fas fa-info-circle text-info"></i>
+                            Description:
+                        </dt>
+                        <dd class="col-sm-9">
+                            @if (!string.IsNullOrEmpty(Model.Description))
+                            {
+                                <p class="mb-0">@Model.Description</p>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No description available</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3">
+                            <i class="fas fa-calendar text-secondary"></i>
+                            Created:
+                        </dt>
+                        <dd class="col-sm-9">@Model.DateCreated.ToString("MMMM dd, yyyy")</dd>
+
+                        @if (Model.DateModified.HasValue)
+                        {
+                            <dt class="col-sm-3">
+                                <i class="fas fa-edit text-warning"></i>
+                                Last Modified:
+                            </dt>
+                            <dd class="col-sm-9">@Model.DateModified.Value.ToString("MMMM dd, yyyy")</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+
+            <!-- TODO: Add action buttons -->
+            <!-- Instructions:
+                1. Style action buttons consistently
+                2. Add confirmation dialogs for delete
+                3. Implement proper navigation flow
+            -->
+            <div class="mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2">
+                    <i class="fas fa-edit"></i> Edit Card
+                </a>
+                <a asp-action="Index" class="btn btn-secondary me-2">
+                    <i class="fas fa-arrow-left"></i> Back to Collection
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete Card
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TODO: Add image modal for zoom functionality -->
+<!-- Instructions:
+    1. Create a Bootstrap modal for image viewing
+    2. Add zoom in/out functionality
+    3. Implement image navigation if multiple images exist
+-->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">@Model.CharacterName</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="@Model.ImageUrl" alt="@Model.CharacterName" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetRarityClass(string rarity)
+    {
+        return rarity switch
+        {
+            "SSR" => "bg-warning text-dark",
+            "SR" => "bg-secondary text-white",
+            "R" => "bg-info text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+
+    string GetRarityBadgeClass(string rarity)
+    {
+        return rarity switch
+        {
+            "SSR" => "bg-warning text-dark",
+            "SR" => "bg-secondary text-white",
+            "R" => "bg-info text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+}
+
+@section Scripts {
+    <!-- TODO: Add JavaScript enhancements -->
+    <!-- Instructions:
+        1. Implement image zoom functionality
+        2. Add smooth animations
+        3. Enhance user interactions
+    -->
+    <script>
+        // Placeholder for future JavaScript enhancements
+        console.log("Card details page loaded!");
+    </script>
+}
